@@ -1,0 +1,21 @@
+---
+interface Props {
+  label: string;
+}
+
+const paths: Record<string, string> = {
+  Abstract: 'M4 5h16M4 10h16M4 15h16M4 20h10',
+  arXiv: 'M6 18 18 6M6 6h12v12',
+  Code: 'm7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+  'Project Page': 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c5.5 5.6 5.5 14.4 0 20-5.5-5.6-5.5-14.4 0-20Z',
+  BibTeX: 'M9 3c-6 0 0 9-7 9 7 0 1 9 7 9M15 3c6 0 0 9 7 9-7 0-1 9-7 9',
+};
+const path = paths[Astro.props.label];
+---
+
+{path && (
+  <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d={path} />
+  </svg>
+)}

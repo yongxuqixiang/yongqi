@@ -47,16 +47,13 @@ const base = import.meta.env.BASE_URL;
       document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
       // ---- Abstract / BibTeX 折叠 ----
-      document.querySelectorAll<HTMLButtonElement>('[data-toggle]').forEach((btn) => {
+      document.querySelectorAll<HTMLButtonElement>('.pub-links [aria-controls]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const target = document.getElementById(btn.dataset.toggle!);
+          const target = document.getElementById(btn.getAttribute('aria-controls')!);
           if (!target) return;
           const expanded = btn.getAttribute('aria-expanded') === 'true';
           btn.setAttribute('aria-expanded', String(!expanded));
           target.hidden = !target.hidden;
-          btn.querySelector('.toggle-label')!.textContent = expanded
-            ? btn.dataset.label!
-            : 'Close';
         });
       });
 

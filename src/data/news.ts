@@ -9,6 +9,11 @@ export interface NewsItem {
 
 export const news: NewsItem[] = [
   {
+    date: 'Dec 2026',
+    html: 'Our paper <em>Manifold4D</em> has been accepted to <a href="https://iclr.cc/Conferences/2027" target="_blank" rel="noopener">ICLR 2027</a>.',
+    highlight: true,
+  },
+  {
     date: 'Sep 2026',
     html: 'Released <em>PanoGS-SLAM</em> (IROS 2026) on <a href="https://arxiv.org/abs/2609.17387" target="_blank" rel="noopener">arXiv</a>.',
   },
